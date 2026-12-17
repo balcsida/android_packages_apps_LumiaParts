@@ -11,9 +11,9 @@ import android.content.Context;
 import androidx.preference.ListPreference;
 
 /**
- * Shows a ListPreference with the platform dialog. The dialog of androidx
- * preference is an AppCompat one and cannot open under Theme.Main, which
- * derives from Theme.DeviceDefault.Settings.
+ * Shows a ListPreference with the platform dialog, which the settings theme
+ * styles through android:alertDialogTheme, like the app list of the camera
+ * button.
  */
 final class ListPreferenceDialog {
 

@@ -18,13 +18,13 @@
         android:dialogTitle="@string/camera_key_long_title"
         android:persistent="false" />
 
-    <SwitchPreference
+    <SwitchPreferenceCompat
         android:key="camera_key_screen_off"
         android:title="@string/camera_key_screen_off_title"
         android:summary="@string/camera_key_screen_off_summary"
         android:persistent="false" />
 
-    <SwitchPreference
+    <SwitchPreferenceCompat
         android:key="camera_key_close_on_screen_off"
         android:title="@string/camera_key_close_title"
         android:summary="@string/camera_key_close_summary"

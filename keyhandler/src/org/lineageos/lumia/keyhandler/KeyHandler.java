@@ -305,12 +305,12 @@ public final class KeyHandler implements DeviceKeyHandler {
     /** The focused app if it is a camera, else null. */
     private String focusedCameraPackage() {
         try {
-            ActivityManager.StackInfo stack = ActivityTaskManager.getService()
-                    .getFocusedStackInfo();
-            if (stack == null || stack.topActivity == null) {
+            ActivityTaskManager.RootTaskInfo task = ActivityTaskManager.getService()
+                    .getFocusedRootTaskInfo();
+            if (task == null || task.topActivity == null) {
                 return null;
             }
-            final String packageName = stack.topActivity.getPackageName();
+            final String packageName = task.topActivity.getPackageName();
             final int userId = ActivityManager.getCurrentUser();
             final PackageManager pm = mContext.getPackageManager();
             return handles(pm, MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA, packageName, userId)

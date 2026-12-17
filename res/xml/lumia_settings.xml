@@ -23,7 +23,7 @@
         android:key="category_display"
         android:title="@string/category_display">
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="low_resolution"
             android:title="@string/low_resolution_title"
             android:summary="@string/low_resolution_summary"
@@ -36,7 +36,7 @@
         android:key="category_gestures"
         android:title="@string/category_gestures">
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="double_tap_to_wake"
             android:title="@string/double_tap_title"
             android:summary="@string/double_tap_summary"
@@ -61,7 +61,7 @@
         android:key="category_buttons"
         android:title="@string/category_buttons">
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="navigation_bar"
             android:title="@string/navbar_title"
             android:summary="@string/navbar_summary"
@@ -76,7 +76,7 @@
             app:updatesContinuously="false"
             android:persistent="false" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="button_backlight"
             android:title="@string/button_backlight_title"
             android:summary="@string/button_backlight_summary"
@@ -88,7 +88,7 @@
             android:dialogTitle="@string/button_timeout_title"
             android:persistent="false" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="button_backlight_only_when_pressed"
             android:title="@string/button_only_when_pressed_title"
             android:summary="@string/button_only_when_pressed_summary"

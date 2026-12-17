@@ -12,9 +12,10 @@ import android.os.Bundle;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
-import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SeekBarPreference;
-import androidx.preference.SwitchPreference;
+import androidx.preference.SwitchPreferenceCompat;
+
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.lumia.keyhandler.CameraKeyConfig;
 
@@ -26,21 +27,21 @@ import java.util.List;
  * Settings, so both places always agree; entries the build or the phone
  * does not support are left out.
  */
-public class LumiaSettingsFragment extends PreferenceFragmentCompat
+public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
         implements Preference.OnPreferenceChangeListener, SettingsObserver.Listener {
 
     /* Key backlight timeouts offered, in seconds (0 = while the screen is on) */
     private static final int[] TIMEOUTS_S = {0, 2, 5, 10, 15, 30};
 
     private Preference mPerfProfile;
-    private SwitchPreference mLowResolution;
-    private SwitchPreference mDoubleTap;
+    private SwitchPreferenceCompat mLowResolution;
+    private SwitchPreferenceCompat mDoubleTap;
     private Preference mCameraKey;
-    private SwitchPreference mNavbar;
+    private SwitchPreferenceCompat mNavbar;
     private SeekBarPreference mBrightness;
-    private SwitchPreference mBacklight;
+    private SwitchPreferenceCompat mBacklight;
     private ListPreference mTimeout;
-    private SwitchPreference mOnlyWhenPressed;
+    private SwitchPreferenceCompat mOnlyWhenPressed;
 
     private boolean mHasProfiles;
     private boolean mHasLowResolution;

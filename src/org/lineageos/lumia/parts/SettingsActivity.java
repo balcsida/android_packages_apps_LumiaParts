@@ -10,10 +10,11 @@ import android.os.Bundle;
 import android.view.MenuItem;
 
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
 
-/** A settings page hosting one preference fragment, with the up arrow. */
-abstract class SettingsActivity extends FragmentActivity {
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+
+/** A settings page hosting one preference fragment under the SettingsLib toolbar. */
+abstract class SettingsActivity extends CollapsingToolbarBaseActivity {
 
     protected abstract Fragment createFragment();
 
@@ -40,7 +41,8 @@ abstract class SettingsActivity extends FragmentActivity {
         if (savedInstanceState == null) {
             getSupportFragmentManager()
                     .beginTransaction()
-                    .replace(android.R.id.content, createFragment())
+                    .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
+                            createFragment())
                     .commit();
         }
     }

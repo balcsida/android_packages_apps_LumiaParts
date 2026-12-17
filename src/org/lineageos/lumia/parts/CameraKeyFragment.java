@@ -22,8 +22,9 @@ import android.widget.TextView;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceFragmentCompat;
-import androidx.preference.SwitchPreference;
+import androidx.preference.SwitchPreferenceCompat;
+
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.lumia.keyhandler.CameraKeyConfig;
 
@@ -32,13 +33,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Chooses what the camera button does on a press and on a long press. */
-public class CameraKeyFragment extends PreferenceFragmentCompat
+public class CameraKeyFragment extends SettingsBasePreferenceFragment
         implements Preference.OnPreferenceChangeListener, SettingsObserver.Listener {
 
     private ListPreference mShort;
     private ListPreference mLong;
-    private SwitchPreference mScreenOff;
-    private SwitchPreference mCloseOnScreenOff;
+    private SwitchPreferenceCompat mScreenOff;
+    private SwitchPreferenceCompat mCloseOnScreenOff;
     private SettingsObserver mObserver;
 
     private static final class AppEntry {
