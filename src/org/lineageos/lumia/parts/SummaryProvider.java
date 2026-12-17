@@ -29,6 +29,9 @@ public class SummaryProvider extends ContentProvider {
     static final Uri SUMMARY_URI =
             Uri.parse("content://" + AUTHORITY + "/" + METHOD_GET_DYNAMIC_SUMMARY);
 
+    /** Notified when the performance profile changes: its property has no observers. */
+    static final Uri PROFILE_URI = Uri.parse("content://" + AUTHORITY + "/profile");
+
     static void notifyChange(Context context) {
         context.getContentResolver().notifyChange(SUMMARY_URI, null);
     }

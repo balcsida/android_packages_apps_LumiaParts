@@ -14,15 +14,15 @@ import java.util.Locale;
 
 /**
  * CPU frequencies of the profiles, for the descriptions only. The device's
- * perf lock library turns the profile requests of the power HAL
- * (power-8974.c) into cpufreq limits: a request of VV x 100 MHz is rounded
- * up to the next available frequency. All four cores share the same table.
+ * perf lock library turns a profile into cpufreq limits: a limit of
+ * VV x 100 MHz is rounded up to the next available frequency. All four
+ * cores share the same table.
  */
 final class CpuFrequencies {
 
     private static final String CPUFREQ = "/sys/devices/system/cpu/cpu0/cpufreq/";
 
-    /* power-8974.c: NONTURBO_MAX = 0x0A (1.0 GHz); bias performance asks for 0x0B */
+    /* perflock.c: the cap of Power save and Efficiency is 10, the floor of Quick 11 */
     static final int REQUEST_NONTURBO_MAX = 10;
     static final int REQUEST_NONTURBO_MAX_PLUS_ONE = 11;
 

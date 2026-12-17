@@ -13,9 +13,9 @@ import android.content.pm.PackageManager;
 
 /**
  * Hides the Quick Settings tiles of features this build does not have (no
- * profiles from the power HAL, no double tap to wake in the overlay), so
- * they are not offered in the tile editor. The settings services are all
- * up at boot completed.
+ * performance profiles in the device tree, no double tap to wake in the
+ * overlay), so they are not offered in the tile editor. The settings
+ * services are all up at boot completed.
  */
 public class BootReceiver extends BroadcastReceiver {
 

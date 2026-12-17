@@ -8,8 +8,6 @@ package org.lineageos.lumia.parts;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
-import lineageos.power.PerformanceManager;
-
 /**
  * Quick Settings tile: a tap moves to the next profile, lowest power first;
  * a long press opens the profile page. While Battery Saver is on the tile
@@ -71,7 +69,7 @@ public class PerformanceProfileTileService extends TileService
         } else {
             int profile = PerformanceProfiles.get(this);
             // Highlighted when the profile is not the default one
-            tile.setState(profile == PerformanceManager.PROFILE_BALANCED
+            tile.setState(profile == PerformanceProfiles.PROFILE_BALANCED
                     ? Tile.STATE_INACTIVE : Tile.STATE_ACTIVE);
             tile.setSubtitle(PerformanceProfiles.name(this, profile));
         }

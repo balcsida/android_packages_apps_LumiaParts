@@ -7,8 +7,8 @@
     package="org.lineageos.lumia.parts"
     android:sharedUserId="android.uid.system">
 
-    <!-- PerformanceManager (lineage-sdk) -->
-    <uses-permission android:name="lineageos.permission.PERFORMANCE_ACCESS" />
+    <!-- Battery Saver off when a profile other than Power save is chosen -->
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
     <!-- LineageHardwareManager: is the key disabler there? -->
     <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
     <!-- Settings.Secure.DOUBLE_TAP_TO_WAKE, LineageSettings button settings -->

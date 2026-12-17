@@ -4,9 +4,11 @@
 //
 
 // Device settings of the MSM8974 Lumias (1520 "bandit", 930 "martini") on
-// LineageOS 18.1: performance profiles, double tap to wake and the
+// LineageOS 23.2: performance profiles, double tap to wake and the
 // capacitive keys, with Quick Settings tiles and a launcher icon. Every
-// setting goes through the LineageOS or AOSP service that owns it.
+// setting goes through the LineageOS or AOSP service that owns it, except
+// the performance profiles: lineage-sdk of 23.2 has no PerformanceManager,
+// so the choice goes to the device's perf lock library in a system property.
 android_app {
     name: "LumiaParts",
     srcs: [
@@ -23,8 +25,8 @@ android_app {
         "org.lineageos.settings.resources",
     ],
 
-    // lineage-sdk is not on the bootclasspath of 18.1 and is linked in, as
-    // in LineageParts; no R8 until a shrunk build is tested on a phone.
+    // lineage-sdk is not on the bootclasspath and is linked in, as in
+    // LineageParts; no R8 until a shrunk build is tested on a phone.
     optimize: {
         enabled: false,
     },

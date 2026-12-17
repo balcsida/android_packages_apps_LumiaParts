@@ -57,7 +57,7 @@
     <string name="profile_battery_saver_summary"><xliff:g id="profile" example="Massimo risparmio">%1$s</xliff:g> (Risparmio energetico)</string>
     <string name="profile_battery_saver_note">Il Risparmio energetico di Android è attivo e usa il profilo Massimo risparmio. Se scegli un altro profilo, il Risparmio energetico si disattiva.</string>
     <string name="profile_footer">I quattro core restano sempre accesi: il firmware del telefono non permette di spegnerli, quindi i profili cambiano solo i limiti di frequenza della CPU e le accelerazioni. La protezione termica ha sempre l\'ultima parola.</string>
-    <string name="profile_unavailable">Questa build non ha profili prestazioni: il power HAL non ne indica nessuno.</string>
+    <string name="profile_unavailable">Questa build non ha profili prestazioni.</string>
 
     <!-- Camera button -->
     <string name="camera_key_title">Tasto fotocamera</string>

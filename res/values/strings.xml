@@ -57,7 +57,7 @@
     <string name="profile_battery_saver_summary"><xliff:g id="profile" example="Power save">%1$s</xliff:g> (Battery Saver)</string>
     <string name="profile_battery_saver_note">Battery Saver is on and uses Power save. Choosing another profile turns Battery Saver off.</string>
     <string name="profile_footer">The four cores always stay online: the phone\'s firmware does not allow switching cores off, so the profiles change only the CPU frequency limits and the boosts. Thermal protection always has the last word.</string>
-    <string name="profile_unavailable">This build has no performance profiles: the power HAL reports none.</string>
+    <string name="profile_unavailable">This build has no performance profiles.</string>
 
     <!-- Camera button -->
     <string name="camera_key_title">Camera button</string>
