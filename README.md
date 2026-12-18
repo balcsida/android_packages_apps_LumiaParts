@@ -12,7 +12,8 @@ adds:
 - **Double tap to wake**;
 - **Capacitive keys**: on-screen navigation bar (turns the Back, Start and
   Search keys off through the key disabler), key backlight level (or on/off),
-  timeout and "only when touched";
+  "follow screen brightness" where the lights HAL supports it, timeout and
+  "only when touched";
 - **Camera button**: what a press and a long press do (camera, flashlight, an
   app or nothing), with the screen on or off. In a camera app the button keeps
   its two stages: half press focuses, full press takes the photo;
@@ -31,6 +32,7 @@ AOSP Settings and this app always show the same state:
 | Navigation bar / key disabler | `LineageSettings.System.FORCE_SHOW_NAVBAR` | `PhoneWindowManager` → `vendor.lineage.touch@1.0` `IKeyDisabler` of the device |
 | Camera button | `Settings.Secure` `lumia_camera_key_short`, `_long`, `_screen_off` | `LumiaKeyHandler.jar` in system_server (`config_deviceKeyHandlerLibs`); the device tree maps `KEY_CAMERA_SNAPSHOT` and `KEY_CAMERA_FOCUS` in `gpio-keys.kl` |
 | Key backlight | `LineageSettings.Secure.BUTTON_BRIGHTNESS`, `BUTTON_BACKLIGHT_TIMEOUT`, `LineageSettings.System.BUTTON_BACKLIGHT_ONLY_WHEN_PRESSED` | `PowerManagerService` → lights HAL, buttons light (PM8941 KPDBL rows) |
+| Key backlight follows the screen | `persist.sys.lumia.buttons_follow_screen` (no LineageOS setting does this); shown when the build sets `ro.lumia.buttons_follow_screen` | the device's lights HAL waits on the property and gives a lit key light the display level |
 
 Entries and tiles that the build does not support are hidden at run time:
 profiles when the power HAL reports none, double tap without

@@ -28,6 +28,8 @@
     <string name="navbar_summary">Usa la barra a schermo o i gesti e spegni i tasti Indietro, Start e Cerca</string>
     <string name="button_brightness_title">Retroilluminazione dei tasti</string>
     <string name="button_backlight_title">Retroilluminazione dei tasti</string>
+    <string name="button_follow_screen_title">Segui la luminosità dello schermo</string>
+    <string name="button_follow_screen_summary">I tasti sono luminosi quanto lo schermo</string>
     <string name="button_backlight_summary">Illumina i tasti Indietro, Start e Cerca</string>
     <string name="button_timeout_title">Spegni la luce dei tasti dopo</string>
     <string name="button_timeout_never">Mai, finché lo schermo è acceso</string>

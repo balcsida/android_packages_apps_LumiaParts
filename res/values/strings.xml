@@ -28,6 +28,8 @@
     <string name="navbar_summary">Use the on-screen bar or gestures and turn off the Back, Start and Search keys</string>
     <string name="button_brightness_title">Key backlight</string>
     <string name="button_backlight_title">Key backlight</string>
+    <string name="button_follow_screen_title">Follow screen brightness</string>
+    <string name="button_follow_screen_summary">The keys are as bright as the screen</string>
     <string name="button_backlight_summary">Light the Back, Start and Search keys</string>
     <string name="button_timeout_title">Turn the key light off after</string>
     <string name="button_timeout_never">Never, while the screen is on</string>

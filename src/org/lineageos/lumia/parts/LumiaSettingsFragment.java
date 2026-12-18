@@ -39,6 +39,7 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
     private Preference mCameraKey;
     private SwitchPreferenceCompat mNavbar;
     private SeekBarPreference mBrightness;
+    private SwitchPreferenceCompat mFollowScreen;
     private SwitchPreferenceCompat mBacklight;
     private ListPreference mTimeout;
     private SwitchPreferenceCompat mOnlyWhenPressed;
@@ -50,6 +51,7 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
     private boolean mHasKeyDisabler;
     private boolean mHasBacklight;
     private boolean mBacklightToggleOnly;
+    private boolean mHasFollowScreen;
 
     private SettingsObserver mObserver;
 
@@ -65,6 +67,8 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
         mHasKeyDisabler = Buttons.hasKeyDisabler(context);
         mHasBacklight = Buttons.hasBacklight(context);
         mBacklightToggleOnly = Buttons.isBacklightToggleOnly(context);
+        // Following the screen needs a light with levels
+        mHasFollowScreen = mHasBacklight && !mBacklightToggleOnly && Buttons.hasFollowScreen();
 
         mPerfProfile = findPreference("perf_profile");
         mPerfProfile.setIntent(new Intent(context, PerformanceProfileActivity.class));
@@ -92,6 +96,7 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
 
         mNavbar = findPreference("navigation_bar");
         mBrightness = findPreference("button_brightness");
+        mFollowScreen = findPreference("button_follow_screen");
         mBacklight = findPreference("button_backlight");
         mTimeout = findPreference("button_backlight_timeout");
         mOnlyWhenPressed = findPreference("button_backlight_only_when_pressed");
@@ -109,7 +114,13 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
             mBacklight.setOnPreferenceChangeListener(this);
             mTimeout.setOnPreferenceChangeListener(this);
             mOnlyWhenPressed.setOnPreferenceChangeListener(this);
+            if (mHasFollowScreen) {
+                mFollowScreen.setOnPreferenceChangeListener(this);
+            } else {
+                buttons.removePreference(mFollowScreen);
+            }
         } else {
+            buttons.removePreference(mFollowScreen);
             buttons.removePreference(mBrightness);
             buttons.removePreference(mBacklight);
             buttons.removePreference(mTimeout);
@@ -192,8 +203,15 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
             updateTimeout(context);
             mOnlyWhenPressed.setChecked(Buttons.isOnlyWhenPressed(context));
 
+            // The level comes from the screen while the light follows it
+            boolean follow = mHasFollowScreen && Buttons.isFollowScreen();
+            if (mHasFollowScreen) {
+                mFollowScreen.setChecked(follow);
+                mFollowScreen.setEnabled(!navbar);
+            }
+
             // The keys are off with the navigation bar: nothing to light
-            mBrightness.setEnabled(!navbar);
+            mBrightness.setEnabled(!navbar && !follow);
             mBacklight.setEnabled(!navbar);
             mTimeout.setEnabled(!navbar && lit);
             mOnlyWhenPressed.setEnabled(!navbar && lit);
@@ -245,6 +263,14 @@ public class LumiaSettingsFragment extends SettingsBasePreferenceFragment
             Buttons.setNavbarEnabled(context, (Boolean) newValue);
         } else if (preference == mBrightness) {
             Buttons.setBrightness(context, (Integer) newValue / 100.0f);
+        } else if (preference == mFollowScreen) {
+            boolean follow = (Boolean) newValue;
+            Buttons.setFollowScreen(follow);
+            // Following needs a lit light; a property has no observer: refresh here
+            if (follow && Buttons.getBrightness(context) <= 0.0f) {
+                Buttons.setBrightness(context, Buttons.defaultBrightness(context));
+            }
+            update();
         } else if (preference == mBacklight) {
             Buttons.setBrightness(context,
                     (Boolean) newValue ? Buttons.defaultBrightness(context) : 0.0f);

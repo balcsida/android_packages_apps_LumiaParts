@@ -77,6 +77,12 @@
             android:persistent="false" />
 
         <SwitchPreferenceCompat
+            android:key="button_follow_screen"
+            android:title="@string/button_follow_screen_title"
+            android:summary="@string/button_follow_screen_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
             android:key="button_backlight"
             android:title="@string/button_backlight_title"
             android:summary="@string/button_backlight_summary"

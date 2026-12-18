@@ -8,7 +8,9 @@ package org.lineageos.lumia.parts;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.net.Uri;
+import android.os.SystemProperties;
 import android.os.UserHandle;
+import android.util.Log;
 
 import lineageos.hardware.LineageHardwareManager;
 import lineageos.providers.LineageSettings;
@@ -22,6 +24,10 @@ import lineageos.providers.LineageSettings;
  *  - BUTTON_BRIGHTNESS, BUTTON_BACKLIGHT_TIMEOUT and
  *    BUTTON_BACKLIGHT_ONLY_WHEN_PRESSED: PowerManagerService drives the
  *    buttons light of the lights HAL (PM8941 KPDBL rows).
+ * The key light can also follow the screen brightness: no LineageOS setting
+ * does that, so the choice is the persist.sys.lumia.buttons_follow_screen
+ * property, which the device's lights HAL waits on. A device tree whose
+ * lights HAL does so sets ro.lumia.buttons_follow_screen.
  */
 final class Buttons {
 
@@ -33,6 +39,10 @@ final class Buttons {
 
     /* LineageParts defaults */
     static final int DEFAULT_TIMEOUT_MS = 5000;
+
+    private static final String TAG = "LumiaParts";
+    private static final String PROP_FOLLOW_SCREEN = "persist.sys.lumia.buttons_follow_screen";
+    private static final String PROP_FOLLOW_SCREEN_SUPPORTED = "ro.lumia.buttons_follow_screen";
 
     static final Uri NAVBAR_URI =
             LineageSettings.System.getUriFor(LineageSettings.System.FORCE_SHOW_NAVBAR);
@@ -59,6 +69,23 @@ final class Buttons {
     private static int brightnessControl(Context context) {
         return context.getResources().getInteger(org.lineageos.platform.internal.R.integer
                 .config_deviceSupportsButtonBrightnessControl);
+    }
+
+    /** The lights HAL can give the key light the level of the screen. */
+    static boolean hasFollowScreen() {
+        return SystemProperties.getBoolean(PROP_FOLLOW_SCREEN_SUPPORTED, false);
+    }
+
+    static boolean isFollowScreen() {
+        return SystemProperties.getBoolean(PROP_FOLLOW_SCREEN, false);
+    }
+
+    static void setFollowScreen(boolean enabled) {
+        try {
+            SystemProperties.set(PROP_FOLLOW_SCREEN, enabled ? "true" : "false");
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Cannot set " + PROP_FOLLOW_SCREEN, e);
+        }
     }
 
     /** The light has no levels, only on and off. */
